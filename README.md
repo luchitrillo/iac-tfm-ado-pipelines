@@ -30,12 +30,12 @@ The build definition prepares a selected Terraform template, replaces project me
 
 ```mermaid
 flowchart LR
-    T[Terraform template] -->|Copy as main.tf| B[Azure DevOps build definition]
-    B -->|Replace #{...}# tokens| P[Prepared artifact]
-    P -->|Publish TerraformBuild artifact| R[Azure DevOps release definition]
-    R -->|terraform init| I[Initialized configuration]
-    I -->|terraform plan| PL[Deployment plan]
-    PL -->|terraform apply -auto-approve| A[Azure resources]
+    T["Terraform template"] -->|"Copy as main.tf"| B["Azure DevOps build definition"]
+    B -->|"Replace pipeline tokens"| P["Prepared artifact"]
+    P -->|"Publish TerraformBuild artifact"| R["Azure DevOps release definition"]
+    R -->|"terraform init"| I["Initialized configuration"]
+    I -->|"terraform plan"| PL["Deployment plan"]
+    PL -->|"terraform apply"| A["Azure resources"]
 ```
 
 ### Build pipeline
@@ -126,7 +126,6 @@ The repository does not provide a backend configuration or `.tfvars` files. Any 
 | [IAC-TFM-FILES](IAC-TFM-FILES/) | Parameterized AzureRM Terraform templates. |
 | [iac-ado-pipeline.png](iac-ado-pipeline.png) | Architecture image for the Azure DevOps/Terraform flow. |
 | [AGENTS](AGENTS/) | Repository-specific README generation instructions. |
-| [README-OLD.md](README-OLD.md) | The repository's previous short overview. |
 
 <details>
 <summary>Terraform template catalog</summary>

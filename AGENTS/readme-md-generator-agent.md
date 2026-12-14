@@ -56,6 +56,7 @@ Include these sections in order:
 - **Multiple options / package managers:** Present alternatives (e.g., `npm`, `pnpm`, `yarn`, `pip`, or Local vs. Docker) using clear subheadings (`#### Using Docker`, `#### Local Setup`) or collapsible `<details>` blocks instead of `<Tabs>`.
 - **Collapsible sections:** Use HTML `<details><summary>...</summary>` blocks with blank lines around inner Markdown for long directory trees, environment variable catalogs, or FAQs.
 - **Code blocks & inline code:** Always add an explicit language tag to fenced code blocks (`bash`, `powershell`, `python`, `typescript`, `javascript`, `json`, `yaml`, `mermaid`). Wrap template expressions (like `${{ ... }}` or `#{...}#`) and placeholder tags (`<id>`) in inline backticks or fenced code blocks so they render cleanly.
+- **Mermaid diagram syntax safety (strict):** Inside ` ```mermaid ` blocks, **never** put raw `{`, `}`, `(`, `)`, `[`, `]`, or `|` inside edge labels (`-->|...|`) or unquoted node labels, as GitHub's Mermaid parser treats `{` as a diamond node (`DIAMOND_START`) and fails with a parse error. Use plain alphanumeric text in edge labels (e.g., `-->|Replace pipeline tokens|` instead of `-->|Replace #{...}# tokens|`), or wrap complex node labels in double quotes (`A["Text with (parens)"]`).
 - **Tables & links:** Use standard Markdown tables for folder structures, dependencies, configuration variables, and API endpoints/classes, and use relative links for repository files.
 
 ## Quality Checklist
@@ -64,6 +65,7 @@ Include these sections in order:
 - No real secrets, tokens, credentials, or personal data appear in the output (use placeholders only).
 - Installation steps work in the exact order written and match the project's manifests/scripts.
 - Pure GitHub-Flavored Markdown: zero YAML frontmatter tables at the top, zero JSX comments or custom MDX tags, balanced `<details>` tags with blank lines around inner Markdown.
+- Any Mermaid diagram uses valid GitHub Mermaid syntax with zero raw braces `{}` or special delimiter characters inside edge labels (`-->|...|`).
 - Output language matches the user's request.
 
 ## Output

@@ -52,6 +52,7 @@ Include these sections in order:
   - Wrap **every** literal `{` and `}` in inline code backticks (`"{"`, `"}"`, or `"{ example }"`), or escape them as `"\{"` and `"\}"` when outside code—never leave bare `{` or `}` in plain MDX text.
   - Never write unescaped template expressions like `${{ ... }}` in prose; always put them inside fenced code blocks (`yaml`, `bash`, etc.) or backticks.
   - Wrap comparison operators or placeholder tags in prose/tables with backticks (e.g. `"< 10ms"`, `"`<id>`"`) so MDX does not mistake them for JSX tags.
+- **Mermaid diagram syntax safety (strict):** Inside ` ```mermaid ` blocks, **never** put raw `{`, `}`, `(`, `)`, `[`, `]`, or `|` inside edge labels (`-->|...|`) or unquoted node labels, as Mermaid parses `{` as a diamond shape (`DIAMOND_START`) and breaks rendering. Use plain alphanumeric text in edge labels (e.g., `-->|Replace pipeline tokens|` instead of `-->|Replace #{...}# tokens|`), or wrap complex node text in double quotes (`A["Text with (parens)"]`).
 - Use MDX callouts (`<Callout type="info">`, `<Callout type="tip">`, `<Callout type="warning">`, `<Callout type="danger">`) to highlight key notes and warnings.
 - Use `<Tabs>` and `<TabItem>` when presenting multiple package managers (`npm`, `pnpm`, `yarn`, `pip`, `uv`) or setup/run modes.
 - Use collapsible `<details><summary>...</summary>` blocks with blank lines around inner Markdown for long trees, env var lists, or FAQs; keep `<summary>` text plain without stray `{` or `}`.
@@ -64,6 +65,7 @@ Include these sections in order:
 - No real secrets, tokens, credentials, or personal data appear in the output (use placeholders only).
 - Installation steps work in the exact order written and match the project's manifests/scripts.
 - MDX syntax is strictly valid: balanced tags, only declared components used, blank lines around inner Markdown inside `<details>`, and zero unescaped `{`, `}`, or `<` acting as JSX/expressions in prose.
+- Any Mermaid diagram uses valid syntax with zero raw braces `{}` or special delimiter characters inside edge labels (`-->|...|`).
 - Output language matches the user's request.
 
 ## Output
