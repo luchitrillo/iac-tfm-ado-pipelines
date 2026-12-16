@@ -26,7 +26,7 @@ The build definition prepares a selected Terraform template, replaces project me
 
 ## Architecture and Execution Flow
 
-![Azure DevOps and Terraform pipeline architecture](iac-ado-pipeline.png)
+![Azure DevOps and Terraform pipeline architecture](iac-tfm-ado-pipeline.png)
 
 ```mermaid
 flowchart LR
@@ -73,12 +73,12 @@ It then:
 
 ### Prepare a Terraform template
 
-Choose a template from [IAC-TFM-FILES](IAC-TFM-FILES/) based on the required App Service count and database option.
+Choose a template from [terraform](terraform/) based on the required App Service count and database option.
 
 The build definition expects the selected Terraform file to be named `main.tf`.
 
 ```powershell
-Copy-Item ".\IAC-TFM-FILES\TFM-LNX-2AS-0DB.tf" ".\main.tf"
+Copy-Item ".\terraform\TFM-LNX-2AS-0DB.tf" ".\main.tf"
 ```
 
 The build variables and tokens are:
@@ -93,11 +93,11 @@ The `Proyecto` build variable defaults to `devops`, while `Solicitante` and `Fec
 
 ### Import the Azure DevOps definitions
 
-1. Import or recreate [TerraformBuild.json](IAC-ADO-PIPELINES/TerraformBuild.json) as a build definition.
+1. Import or recreate [TerraformBuild.json](pipelines/TerraformBuild.json) as a build definition.
 2. Update the repository, default branch, and agent pool references for your Azure DevOps project.
 3. Set `Proyecto` for the deployment topology.
 4. Ensure the build pipeline processes a file named `main.tf`.
-5. Import or recreate [TerraformRelease.json](IAC-ADO-PIPELINES/TerraformRelease.json) as a release definition.
+5. Import or recreate [TerraformRelease.json](pipelines/TerraformRelease.json) as a release definition.
 6. Configure the Azure Resource Manager service connection used by the Terraform tasks.
 7. Use the `TerraformBuild` artifact and `TerraformBuild` build tag as the release inputs.
 
@@ -120,10 +120,10 @@ The repository does not provide a backend configuration or `.tfvars` files. Any 
 
 | Path | Description |
 | --- | --- |
-| [IAC-ADO-PIPELINES](IAC-ADO-PIPELINES/) | Exported Azure DevOps build and release JSON definitions. |
-| [IAC-ADO-PIPELINES/TerraformBuild.json](IAC-ADO-PIPELINES/TerraformBuild.json) | Build pipeline that tags, tokenizes, copies, and publishes Terraform. |
-| [IAC-ADO-PIPELINES/TerraformRelease.json](IAC-ADO-PIPELINES/TerraformRelease.json) | Release pipeline that installs Terraform and deploys Azure resources. |
-| [IAC-TFM-FILES](IAC-TFM-FILES/) | Parameterized AzureRM Terraform templates. |
+| [pipelines](pipelines/) | Exported Azure DevOps build and release JSON definitions. |
+| [pipelines/TerraformBuild.json](pipelines/TerraformBuild.json) | Build pipeline that tags, tokenizes, copies, and publishes Terraform. |
+| [pipelines/TerraformRelease.json](pipelines/TerraformRelease.json) | Release pipeline that installs Terraform and deploys Azure resources. |
+| [terraform](terraform/) | Parameterized AzureRM Terraform templates. |
 | [iac-ado-pipeline.png](iac-ado-pipeline.png) | Architecture image for the Azure DevOps/Terraform flow. |
 | [AGENTS](AGENTS/) | Repository-specific README generation instructions. |
 
@@ -132,13 +132,13 @@ The repository does not provide a backend configuration or `.tfvars` files. Any 
 
 | Template | App Services | Database |
 | --- | --- | --- |
-| [TFM-LNX-2AS-0DB.tf](IAC-TFM-FILES/TFM-LNX-2AS-0DB.tf) | Development and production | None |
-| [TFM-LNX-2AS-1DB.tf](IAC-TFM-FILES/TFM-LNX-2AS-1DB.tf) | Development and production | Azure Database for MySQL |
-| [TFM-LNX-3AS-0DB.tf](IAC-TFM-FILES/TFM-LNX-3AS-0DB.tf) | Development, staging, and production | None |
-| [TFM-LNX-3AS-1DB.tf](IAC-TFM-FILES/TFM-LNX-3AS-1DB.tf) | Development, staging, and production | Azure Database for MySQL |
-| [TFM-LNX-4AS-0DB.tf](IAC-TFM-FILES/TFM-LNX-4AS-0DB.tf) | Development, QA, staging, and production | None |
-| [TFM-LNX-4AS-1DB.tf](IAC-TFM-FILES/TFM-LNX-4AS-1DB.tf) | Development, QA, staging, and production | Azure Database for MySQL |
-| [TFM-LNX-4AS-BEFE-0DB.tf](IAC-TFM-FILES/TFM-LNX-4AS-BEFE-0DB.tf) | Development and production, split into back-end and front-end | None |
+| [TFM-LNX-2AS-0DB.tf](terraform/TFM-LNX-2AS-0DB.tf) | Development and production | None |
+| [TFM-LNX-2AS-1DB.tf](terraform/TFM-LNX-2AS-1DB.tf) | Development and production | Azure Database for MySQL |
+| [TFM-LNX-3AS-0DB.tf](terraform/TFM-LNX-3AS-0DB.tf) | Development, staging, and production | None |
+| [TFM-LNX-3AS-1DB.tf](terraform/TFM-LNX-3AS-1DB.tf) | Development, staging, and production | Azure Database for MySQL |
+| [TFM-LNX-4AS-0DB.tf](terraform/TFM-LNX-4AS-0DB.tf) | Development, QA, staging, and production | None |
+| [TFM-LNX-4AS-1DB.tf](terraform/TFM-LNX-4AS-1DB.tf) | Development, QA, staging, and production | Azure Database for MySQL |
+| [TFM-LNX-4AS-BEFE-0DB.tf](terraform/TFM-LNX-4AS-BEFE-0DB.tf) | Development and production, split into back-end and front-end | None |
 
 </details>
 
